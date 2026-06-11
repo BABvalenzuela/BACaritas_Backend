@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BACaritas.Backend.API/BACaritas.Backend.API.csproj" />
+  <Project Path="BACaritas.Backend.Application/BACaritas.Backend.Application.csproj" />
+  <Project Path="BACaritas.Backend.Domain/BACaritas.Backend.Domain.csproj" />
+  <Project Path="BACaritas.Backend.Infrastructure/BACaritas.Backend.Infrastructure.csproj" />
+</Solution>
