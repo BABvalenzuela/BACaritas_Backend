@@ -1,3 +1,4 @@
+using BACaritas.Backend.API.Middlewares;
 using BACaritas.Backend.Application;
 using BACaritas.Backend.Infrastructure;
 
@@ -21,6 +22,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.UseMiddleware<HttpGlobalExceptionMiddleware>();
 
 app.MapControllers();
 

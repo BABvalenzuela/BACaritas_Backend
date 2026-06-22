@@ -1,4 +1,5 @@
 ﻿using BACaritas.Backend.Application.Features.Interfaces.Home;
+using BACaritas.Backend.Application.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,17 +33,18 @@ namespace BACaritas.Backend.API.Controllers
 		}
 
 		[HttpGet("Ejemplo")]
-		public async Task<List<string>> Ejemplo()
+		public async Task<ResponseData<List<string>>> Ejemplo()
 		{
 			var queryResult = await _homeQueries.HomeQuery();
 
-			var repositoryResult = await _homeRepositories.HomeRepository();
+		//	throw new NotImplementedException();
+	//		var repositoryResult = await _homeRepositories.HomeRepository();
 
-			var resultado = new List<string>();
-			resultado.AddRange(queryResult);
-			resultado.AddRange(repositoryResult);
+			//var resultado = new List<string>();
+			//resultado.AddRange(queryResult);
+			//resultado.AddRange(repositoryResult);
 
-			return resultado;
+			return queryResult;
 		}
 
 		[HttpGet("EjemploPost")]
