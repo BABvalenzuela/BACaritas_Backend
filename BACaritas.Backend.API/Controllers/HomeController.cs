@@ -1,5 +1,7 @@
-﻿using BACaritas.Backend.Application.Features.Interfaces.Home;
+﻿using BACaritas.Backend.Application.Features.Commands.Home;
+using BACaritas.Backend.Application.Features.Interfaces.Home;
 using BACaritas.Backend.Application.Models;
+using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,13 +12,13 @@ namespace BACaritas.Backend.API.Controllers
 	public class HomeController : ControllerBase
 	{
 		private readonly IHomeQueries _homeQueries;
-		private readonly IHomeRepositories _homeRepositories;
+		private readonly IMediator _mediator;
 
-		public HomeController(IHomeQueries homeQueries, IHomeRepositories homeRepositories)
+		public HomeController(IHomeQueries homeQueries, IMediator mediator)
 		{
 			_homeQueries = homeQueries;
-			_homeRepositories = homeRepositories;
-		}
+			_mediator = mediator;
+        }
 
 
 		[HttpGet("HealtCheck")]
@@ -59,5 +61,14 @@ namespace BACaritas.Backend.API.Controllers
 				return BadRequest(ex.Message);
 			}
 		}
-	}
+
+		[HttpGet("EjemploMediador")]
+		public async Task<ResponseData<bool>> EjemploMediador(bool activo)
+        {
+            var command = new DemoHomeCommand(activo);
+            var result = await _mediator.Send(command);
+            return result;
+        }
+
+    }
 }
