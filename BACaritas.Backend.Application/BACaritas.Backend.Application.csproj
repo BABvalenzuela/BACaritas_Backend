@@ -20,8 +20,4 @@
     <ProjectReference Include="..\BACaritas.Backend.Domain\BACaritas.Backend.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Features\Commands\" />
-  </ItemGroup>
-
 </Project>
