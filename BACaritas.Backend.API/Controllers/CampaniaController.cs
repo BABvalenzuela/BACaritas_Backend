@@ -15,7 +15,8 @@ namespace BACaritas.Backend.API.Controllers
 			_campaniaQueries = campaniaQueries;
 		}
 
-		public async Task<IActionResult> GetCampaniaPanel(Guid idCampania)
+        [HttpGet("GetCampaniaPanel")]
+        public async Task<IActionResult> GetCampaniaPanel(Guid idCampania)
 		{
 			var campaniaPanel = await _campaniaQueries.GetCampaniaPanel(idCampania);
 			return Ok(campaniaPanel);
